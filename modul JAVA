@@ -1,0 +1,50 @@
+using System;
+
+interface IVessel
+{
+    void PrepareToMovement();
+    void Move();
+}
+
+class SailingVessel : IVessel
+{
+    public void PrepareToMovement()
+    {
+        Console.WriteLine("Вітрильник: Піднімаємо вітрила та готуємося до руху.");
+    }
+
+    public void Move()
+    {
+        Console.WriteLine("Вітрильник: Пливемо за допомогою вітру.");
+    }
+}
+
+class Submarine : IVessel
+{
+    public void PrepareToMovement()
+    {
+        Console.WriteLine("Підводний човен: Закриваємо люки та запускаємо двигуни.");
+    }
+
+    public void Move()
+    {
+        Console.WriteLine("Підводний човен: Занурюємося під воду та починаємо рух.");
+    }
+}
+
+class Program
+{
+    static void Main(string[] args)
+    {
+        IVessel[] vessels = { new SailingVessel(), new Submarine() };
+
+        foreach (IVessel vessel in vessels)
+        {
+            vessel.PrepareToMovement();
+            vessel.Move();
+            Console.WriteLine("----------------------------");
+        }
+
+        Console.ReadKey();
+    }
+}
